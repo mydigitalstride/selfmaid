@@ -113,8 +113,6 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 }
 .sm-hero__logo { align-self: end; line-height: 0; }
 .sm-hero__logo-img { width: 100%; max-width: 520px; height: auto; margin-bottom: -2px; display: block; }
-html.sm-intro-active .sm-hero__logo-img { opacity: 0; }
-.sm-hero__logo-img { transition: opacity .6s ease .2s; }
 .sm-hero__content { text-align: center; align-self: center; padding-bottom: clamp(24px, 4vw, 48px); }
 .sm-hero__title {
 	font-family: var(--sm-font-display); font-weight: 400; text-transform: uppercase;
@@ -348,19 +346,10 @@ html.js.sm-intro-active .sm-intro { display: block; }
 		var(--foam-ring) 20px 60px / 118px 118px,
 		var(--foam-ring) 80px 10px / 52px 52px,
 		linear-gradient(180deg, #ffffff 0%, var(--sm-cream) 50%, #dfe8ee 100%);
-	transition: opacity .55s ease;
+	transition: opacity .35s ease;
 }
 .sm-intro.is-open::before { opacity: 0; }
 .sm-intro__foam { position: absolute; inset: 0; }
-
-.sm-intro__logo {
-	position: absolute; top: 50%; left: 50%; z-index: 4; width: min(64vmin, 520px); height: auto; max-width: none;
-	translate: -50% -50%;
-	filter: drop-shadow(0 10px 24px rgba(35, 31, 32, .25));
-}
-/* Logo pops up and away as the bubbles part. */
-.sm-intro.is-open .sm-intro__logo { animation: smLogoOut .5s cubic-bezier(.4, 0, .2, 1) forwards; }
-@keyframes smLogoOut { 30% { scale: 1.06; opacity: 1; } 100% { scale: .6; opacity: 0; } }
 
 .sm-bubble {
 	position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
@@ -378,7 +367,7 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	transition:
 		translate var(--dur, 1.8s) cubic-bezier(.45, 0, .3, 1) var(--dl, 0s),
 		rotate var(--dur, 1.8s) ease-out var(--dl, 0s),
-		opacity .6s ease calc(var(--dl, 0s) + var(--dur, 1.8s) - .6s);
+		opacity .35s ease calc(var(--dl, 0s) + var(--dur, 1.8s) - .35s);
 }
 @keyframes smWobble { 0%, 100% { scale: 1; } 50% { scale: 1.05 .96; } }
 .sm-intro.is-open .sm-bubble { translate: var(--dx) var(--dy); rotate: var(--rot, 0deg); opacity: 0; }
