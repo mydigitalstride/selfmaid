@@ -22,7 +22,8 @@ function selfmaid_default_fields( $type ) {
 			array(
 				'Name | text | required | half',
 				'Email | email | required | half',
-				'Business Name | text | required',
+				'Phone Number | tel | required | half',
+				'Business Name | text | required | half',
 				'Address | text | required',
 				'Industry | text | half',
 				'Setting | select | half | Office, Warehouse, Factory, Retail, Other',
