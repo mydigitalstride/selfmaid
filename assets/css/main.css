@@ -61,7 +61,7 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 	display: inline-flex; align-items: center; justify-content: center; gap: .5em;
 	background: var(--sm-red); color: #fff;
 	font: 700 .9rem/1 var(--sm-font-body); letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
-	padding: 1em 2.2em; border: 0; border-radius: 0; cursor: pointer;
+	padding: 1em 2.2em; border: 2px dashed var(--sm-ink); border-radius: 0; cursor: pointer;
 	box-shadow: 0 0 0 0 var(--sm-ink);
 	transition: background .2s, transform .2s, box-shadow .2s;
 }
@@ -198,7 +198,7 @@ html.sm-intro-active .sm-hero__logo-img { opacity: 0; }
 	transition: background .2s, color .2s;
 }
 .sm-tabs__btn:hover { background: var(--sm-yellow); }
-.sm-tabs__btn[aria-selected="true"] { background: var(--sm-red); border-color: var(--sm-red); color: #fff; }
+.sm-tabs__btn[aria-selected="true"] { background: var(--sm-red); border: 1.5px dashed var(--sm-ink); color: #fff; }
 .sm-tabs__panel[hidden] { display: none; }
 .sm-tabs__panel:not([hidden]) { animation: smFadeUp .35s ease; }
 @keyframes smFadeUp { from { opacity: 0; transform: translateY(8px); } }
@@ -328,73 +328,60 @@ html.sm-intro-active .sm-hero__logo-img { opacity: 0; }
 .entry-meta { opacity: .7; font-size: .9rem; margin-bottom: 16px; }
 
 /* ==========================================================================
-   Intro: foam bubbles fill the screen, then the gate swings open
+   Intro: the screen loads already full of foam bubbles, then the bubbles
+   part down the middle and float off to the left and right.
    ========================================================================== */
-.sm-intro { display: none; position: fixed; inset: 0; z-index: 10000; perspective: 2200px; cursor: pointer; }
+.sm-intro { display: none; position: fixed; inset: 0; z-index: 10000; cursor: pointer; overflow: hidden; }
 html.js.sm-intro-active .sm-intro { display: block; }
-.sm-intro__door {
-	position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
-	background: radial-gradient(120% 90% at 50% 100%, #b7cbd9 0%, var(--sm-blue) 60%, #7f9fb5 100%);
-	transition: transform 1.3s cubic-bezier(.68, -.05, .27, 1), opacity .5s ease .9s;
-	backface-visibility: hidden;
-}
-.sm-intro__door--left { left: 0; transform-origin: 0 50%; }
-.sm-intro__door--right { right: 0; transform-origin: 100% 50%; }
-/* gate edges + hinge shading */
-.sm-intro__door::after {
-	content: ""; position: absolute; top: 0; bottom: 0; width: 18px; z-index: 1; pointer-events: none;
-	opacity: 0; transition: opacity .3s;
-}
-.sm-intro__door--left::after { right: 0; background: linear-gradient(90deg, transparent, rgba(35, 31, 32, .18)); }
-.sm-intro__door--right::after { left: 0; background: linear-gradient(270deg, transparent, rgba(35, 31, 32, .18)); }
-.sm-intro.is-filled .sm-intro__door::after { opacity: 1; }
 
-/* rising foam body behind the bubbles */
-.sm-intro__foam {
-	position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
-	background: linear-gradient(180deg, #ffffff 0%, var(--sm-cream) 55%, #e3ebf0 100%);
-	transform: translateY(100%);
-	transition: transform 1.5s cubic-bezier(.3, .6, .3, 1);
+/* Bubble pattern painted by CSS so the screen is full of foam on the very
+   first paint, before any JS runs. Real bubbles are layered on top by JS. */
+.sm-intro::before {
+	content: ""; position: absolute; inset: 0;
+	--foam-ring: radial-gradient(circle, transparent 0 52%, rgba(147, 176, 196, .35) 58%, rgba(255, 255, 255, .95) 64%, transparent 68%);
+	--foam-glint: radial-gradient(circle, rgba(255, 255, 255, 1) 0 4px, transparent 5px);
+	background:
+		var(--foam-glint) 18px 14px / 74px 74px,
+		var(--foam-ring) 0 0 / 74px 74px,
+		var(--foam-ring) 37px 37px / 74px 74px,
+		var(--foam-glint) 50px 40px / 118px 118px,
+		var(--foam-ring) 20px 60px / 118px 118px,
+		var(--foam-ring) 80px 10px / 52px 52px,
+		linear-gradient(180deg, #ffffff 0%, var(--sm-cream) 50%, #dfe8ee 100%);
+	transition: opacity .55s ease;
 }
-.sm-intro.is-foaming .sm-intro__foam { transform: translateY(0); }
+.sm-intro.is-open::before { opacity: 0; }
+.sm-intro__foam { position: absolute; inset: 0; }
+
+.sm-intro__logo {
+	position: absolute; top: 50%; left: 50%; z-index: 4; width: min(64vmin, 520px); height: auto; max-width: none;
+	translate: -50% -50%;
+	filter: drop-shadow(0 10px 24px rgba(35, 31, 32, .25));
+}
+/* Logo pops up and away as the bubbles part. */
+.sm-intro.is-open .sm-intro__logo { animation: smLogoOut .5s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes smLogoOut { 30% { scale: 1.06; opacity: 1; } 100% { scale: .6; opacity: 0; } }
 
 .sm-bubble {
 	position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
 	background:
 		radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 1) 0 7%, rgba(255, 255, 255, .5) 13%, transparent 30%),
 		radial-gradient(circle at 68% 76%, rgba(255, 242, 178, .55) 0 10%, transparent 26%),
-		radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .25) 0 52%, rgba(147, 176, 196, .35) 74%, rgba(255, 255, 255, .95) 96%);
+		radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .3) 0 52%, rgba(147, 176, 196, .35) 74%, rgba(255, 255, 255, .95) 96%);
 	box-shadow:
 		inset 0 0 0 1.5px rgba(255, 255, 255, .9),
 		inset -8px -10px 18px rgba(147, 176, 196, .35),
 		inset 6px 8px 14px rgba(255, 220, 235, .35),
 		0 3px 8px rgba(35, 31, 32, .08);
-	transform: scale(0); opacity: 0;
-	animation: smBubbleIn .6s cubic-bezier(.34, 1.56, .64, 1) forwards, smWobble 2.4s ease-in-out infinite;
-	animation-delay: var(--d, 0s), calc(var(--d, 0s) + .6s);
+	/* gentle jiggle while waiting (uses `scale`, so it never fights the float-off `translate`) */
+	animation: smWobble var(--w, 2.4s) ease-in-out infinite;
+	transition:
+		translate var(--dur, 1.8s) cubic-bezier(.45, 0, .3, 1) var(--dl, 0s),
+		rotate var(--dur, 1.8s) ease-out var(--dl, 0s),
+		opacity .6s ease calc(var(--dl, 0s) + var(--dur, 1.8s) - .6s);
 }
-@keyframes smBubbleIn { to { transform: scale(1); opacity: 1; } }
-@keyframes smWobble { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04, .97); } }
-@keyframes smPop {
-	0% { transform: scale(1); opacity: 1; }
-	60% { transform: scale(1.35); opacity: .6; }
-	100% { transform: scale(1.6); opacity: 0; }
-}
-.sm-intro.is-open .sm-bubble.pops { animation: smPop .45s ease-out forwards; animation-delay: var(--p, 0s); }
-
-.sm-intro__logo {
-	position: absolute; top: 50%; z-index: 4; width: min(64vmin, 520px); height: auto; max-width: none;
-	opacity: 0; transform: translate(-50%, -50%) scale(.7) rotate(-6deg);
-	transition: opacity .45s ease, transform .6s cubic-bezier(.34, 1.56, .64, 1);
-	filter: drop-shadow(0 10px 24px rgba(35, 31, 32, .25));
-}
-.sm-intro__door--left .sm-intro__logo { left: 100%; }
-.sm-intro__door--right .sm-intro__logo { left: 0; }
-.sm-intro.is-filled .sm-intro__logo { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
-
-.sm-intro.is-open { pointer-events: none; }
-.sm-intro.is-open .sm-intro__door--left { transform: rotateY(-82deg); opacity: 0; }
-.sm-intro.is-open .sm-intro__door--right { transform: rotateY(82deg); opacity: 0; }
+@keyframes smWobble { 0%, 100% { scale: 1; } 50% { scale: 1.05 .96; } }
+.sm-intro.is-open .sm-bubble { translate: var(--dx) var(--dy); rotate: var(--rot, 0deg); opacity: 0; }
 
 .sm-intro__skip {
 	position: absolute; right: 18px; bottom: 18px; z-index: 5;
@@ -402,6 +389,7 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	background: rgba(35, 31, 32, .75); color: #fff; border: 0; padding: .8em 1.2em; cursor: pointer;
 	transition: opacity .3s;
 }
+.sm-intro.is-open { pointer-events: none; }
 .sm-intro.is-open .sm-intro__skip { opacity: 0; }
 
 /* ==========================================================================
