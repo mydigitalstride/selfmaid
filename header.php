@@ -12,7 +12,6 @@
 <?php if ( is_front_page() && selfmaid_mod( 'intro_enabled' ) ) : ?>
 	<div class="sm-intro" aria-hidden="true">
 		<div class="sm-intro__foam"></div>
-		<?php selfmaid_logo( 'large', 'sm-intro__logo' ); ?>
 		<button type="button" class="sm-intro__skip" tabindex="-1"><?php esc_html_e( 'Skip', 'selfmaid' ); ?></button>
 	</div>
 <?php endif; ?>

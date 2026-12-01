@@ -23,7 +23,7 @@
 		var foam = $('.sm-intro__foam', el);
 		var opened = false;
 		var timers = [];
-		var HOLD = 1300; // how long the full screen of bubbles is shown
+		var HOLD = 450; // how long the full screen of bubbles is shown
 
 		function cleanup() {
 			doc.classList.remove('sm-intro-active');
@@ -37,7 +37,7 @@
 			timers.forEach(clearTimeout);
 			try { sessionStorage.setItem('selfmaidIntro', '1'); } catch (e) {}
 			el.classList.add('is-open');
-			setTimeout(cleanup, reduceMotion ? 450 : 2500);
+			setTimeout(cleanup, reduceMotion ? 450 : 1500);
 		}
 
 		el.addEventListener('click', open);
@@ -78,8 +78,8 @@
 				'left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;' + (z ? 'z-index:' + z + ';' : '') +
 				'--dx:' + dx.toFixed(0) + 'px;--dy:' + dy.toFixed(0) + 'px;' +
 				'--rot:' + (dir * (20 + Math.random() * 120)).toFixed(0) + 'deg;' +
-				'--dur:' + (1.2 + Math.random() * 0.6 + fromSeam * 0.2).toFixed(2) + 's;' +
-				'--dl:' + ((1 - fromSeam) * 0.12 + Math.random() * 0.3).toFixed(2) + 's;' +
+				'--dur:' + (0.75 + Math.random() * 0.35 + fromSeam * 0.1).toFixed(2) + 's;' +
+				'--dl:' + ((1 - fromSeam) * 0.06 + Math.random() * 0.15).toFixed(2) + 's;' +
 				'--w:' + (1.8 + Math.random() * 1.4).toFixed(2) + 's;' +
 				'animation-delay:-' + (Math.random() * 2).toFixed(2) + 's';
 			frag.appendChild(b);
