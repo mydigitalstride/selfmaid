@@ -1,90 +1,31 @@
 /*
-Theme Name: Digital Stride
+Theme Name: SelfMaid
 Theme URI: https://digitalstrideg14.sg-host.com
 Author: Digital Stride
-Description: Custom theme for Digital Stride.
+Description: One-page theme for SelfMaid Cleaning. Edit content in Appearance → Customize → SelfMaid One-Pager; manage Testimonials and Team Members from the admin menu.
 Version: 1.0.0
 Requires at least: 6.0
 Requires PHP: 7.4
-Text Domain: digitalstride
+Text Domain: selfmaid
 */
 
+/* Brand tokens. Layout and components live in assets/css/main.css. */
 :root {
-	--ds-text: #1a1a1a;
-	--ds-muted: #666;
-	--ds-accent: #2b59ff;
-	--ds-bg: #fff;
-	--ds-border: #e5e5e5;
-	--ds-max: 1100px;
-}
+	--sm-red: #a02832;
+	--sm-red-dark: #82202a;
+	--sm-yellow: #fff2b2;
+	--sm-blue: #93b0c4;
+	--sm-cream: #f1efe9;
+	--sm-ink: #231f20;
+	--sm-white: #ffffff;
+	--sm-field: #ecebe7;
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
+	/* Avenir is a licensed font: it is used when installed on the visitor's
+	   device; Nunito Sans (Google Fonts) is the free look-alike fallback. */
+	--sm-font-display: "Bangers", Impact, "Arial Black", sans-serif;
+	--sm-font-body: "Avenir", "Avenir Next", "Nunito Sans", "Segoe UI", Helvetica, Arial, sans-serif;
 
-body {
-	margin: 0;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	font-size: 17px;
-	line-height: 1.6;
-	color: var(--ds-text);
-	background: var(--ds-bg);
-}
-
-a { color: var(--ds-accent); }
-img { max-width: 100%; height: auto; }
-
-.container {
-	max-width: var(--ds-max);
-	margin: 0 auto;
-	padding: 0 20px;
-}
-
-/* Header */
-.site-header {
-	border-bottom: 1px solid var(--ds-border);
-	padding: 18px 0;
-}
-.site-header .container {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 20px;
-	flex-wrap: wrap;
-}
-.site-title {
-	font-size: 1.3rem;
-	font-weight: 700;
-	text-decoration: none;
-	color: var(--ds-text);
-}
-.main-nav ul {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: flex;
-	gap: 20px;
-	flex-wrap: wrap;
-}
-.main-nav a {
-	text-decoration: none;
-	color: var(--ds-text);
-}
-.main-nav a:hover,
-.main-nav .current-menu-item > a { color: var(--ds-accent); }
-
-/* Content */
-.site-main { padding: 48px 0; }
-.entry { margin-bottom: 48px; }
-.entry-title { margin: 0 0 8px; line-height: 1.25; }
-.entry-title a { color: inherit; text-decoration: none; }
-.entry-meta { color: var(--ds-muted); font-size: 0.9rem; margin-bottom: 16px; }
-.pagination { margin-top: 32px; }
-
-/* Footer */
-.site-footer {
-	border-top: 1px solid var(--ds-border);
-	padding: 24px 0;
-	color: var(--ds-muted);
-	font-size: 0.9rem;
+	--sm-max: 1180px;
+	--sm-gutter: clamp(16px, 4vw, 40px);
+	--sm-bar-h: 64px;
 }

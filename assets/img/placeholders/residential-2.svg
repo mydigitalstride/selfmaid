@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Residential photo 2">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1efe9"/><stop offset="1" stop-color="#93b0c4"/></linearGradient></defs>
+<rect width="800" height="640" fill="url(#g)"/>
+<g fill="none" stroke="#231f20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+<rect x="180" y="90" width="200" height="240" rx="100" fill="#f1efe9"/><path d="M150 380h500v40q0 80-80 80H230q-80 0-80-80z" fill="#fff"/>
+<path d="M560 380V250q0-30 30-30t30 30"/><circle cx="520" cy="200" r="10" fill="#fff"/><circle cx="470" cy="160" r="16" fill="#fff"/></g>
+<g fill="#fff" opacity=".9" transform="translate(660 120) scale(.7)"><path d="M0-60 C6-14 14-6 60 0 C14 6 6 14 0 60 C-6 14 -14 6 -60 0 C-14 -6 -6 -14 0-60Z"/></g>
+<g fill="#fff" opacity=".7" transform="translate(130 150) scale(.35)"><path d="M0-60 C6-14 14-6 60 0 C14 6 6 14 0 60 C-6 14 -14 6 -60 0 C-14 -6 -6 -14 0-60Z"/></g>
+<rect x="0" y="560" width="800" height="80" fill="#231f20" opacity=".55"/>
+<text x="400" y="610" text-anchor="middle" font-family="Avenir, 'Nunito Sans', Arial, sans-serif" font-size="26" fill="#fff" letter-spacing="2">RESIDENTIAL PHOTO 2 — REPLACE IN CUSTOMIZER</text>
+</svg>

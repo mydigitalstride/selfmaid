@@ -4,6 +4,7 @@
  */
 get_header();
 ?>
+<div class="sm-container sm-page">
 
 <?php while ( have_posts() ) : the_post(); ?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry' ); ?>>
@@ -13,6 +14,8 @@ get_header();
 		</div>
 	</article>
 <?php endwhile; ?>
+
+</div>
 
 <?php
 get_footer();
