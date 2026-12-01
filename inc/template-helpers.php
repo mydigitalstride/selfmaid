@@ -28,18 +28,30 @@ function selfmaid_logo_url( $size = 'large' ) {
  * Print the logo image.
  *
  * @param string $size  'large' or 'small'.
- * @param string $class CSS class.
+ * @param string $class    CSS class.
+ * @param bool   $priority Load immediately (used for the header logo).
  */
-function selfmaid_logo( $size = 'large', $class = '' ) {
+function selfmaid_logo( $size = 'large', $class = '', $priority = false ) {
 	printf(
-		'<img class="%1$s" src="%2$s" alt="%3$s" width="%4$d" height="%5$d" decoding="async">',
+		'<img class="%1$s" src="%2$s" alt="%3$s" width="%4$d" height="%5$d" %6$s>',
 		esc_attr( $class ),
 		esc_url( selfmaid_logo_url( $size ) ),
 		esc_attr( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'SelfMaid' ),
 		'large' === $size ? 979 : 392,
-		'large' === $size ? 1000 : 400
+		'large' === $size ? 1000 : 400,
+		$priority ? 'loading="eager" fetchpriority="high" decoding="sync"' : 'decoding="async"'
 	);
 }
+
+/**
+ * Preload the header logo on the home page so it is on screen from the first paint.
+ */
+function selfmaid_preload_logo() {
+	if ( is_front_page() ) {
+		echo '<link rel="preload" as="image" href="' . esc_url( selfmaid_logo_url( 'large' ) ) . '" fetchpriority="high">' . "\n";
+	}
+}
+add_action( 'wp_head', 'selfmaid_preload_logo', 2 );
 
 /**
  * Turn a comma-separated list of attachment IDs into image markup.

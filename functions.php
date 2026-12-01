@@ -16,6 +16,18 @@ define( 'SELFMAID_VERSION', '1.0.0' );
 define( 'SELFMAID_DIR', get_template_directory() );
 define( 'SELFMAID_URI', get_template_directory_uri() );
 
+/**
+ * Asset version = the file's last-modified time, so every deploy that changes
+ * a CSS/JS file gets a new URL and browsers/caches can't serve the old one.
+ *
+ * @param string $rel Path relative to the theme folder.
+ * @return string
+ */
+function selfmaid_asset_ver( $rel ) {
+	$file = SELFMAID_DIR . '/' . $rel;
+	return file_exists( $file ) ? (string) filemtime( $file ) : SELFMAID_VERSION;
+}
+
 require SELFMAID_DIR . '/inc/defaults.php';
 require SELFMAID_DIR . '/inc/template-helpers.php';
 require SELFMAID_DIR . '/inc/customizer.php';
@@ -58,9 +70,9 @@ add_action( 'after_setup_theme', 'selfmaid_setup' );
  */
 function selfmaid_assets() {
 	wp_enqueue_style( 'selfmaid-fonts', 'https://fonts.googleapis.com/css2?family=Bangers&family=Nunito+Sans:wght@400;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-	wp_enqueue_style( 'selfmaid-style', get_stylesheet_uri(), array(), SELFMAID_VERSION );
-	wp_enqueue_style( 'selfmaid-main', SELFMAID_URI . '/assets/css/main.css', array( 'selfmaid-style' ), SELFMAID_VERSION );
-	wp_enqueue_script( 'selfmaid-main', SELFMAID_URI . '/assets/js/main.js', array(), SELFMAID_VERSION, true );
+	wp_enqueue_style( 'selfmaid-style', get_stylesheet_uri(), array(), selfmaid_asset_ver( 'style.css' ) );
+	wp_enqueue_style( 'selfmaid-main', SELFMAID_URI . '/assets/css/main.css', array( 'selfmaid-style' ), selfmaid_asset_ver( 'assets/css/main.css' ) );
+	wp_enqueue_script( 'selfmaid-main', SELFMAID_URI . '/assets/js/main.js', array(), selfmaid_asset_ver( 'assets/js/main.js' ), true );
 	wp_localize_script(
 		'selfmaid-main',
 		'SelfMaid',
