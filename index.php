@@ -4,6 +4,7 @@
  */
 get_header();
 ?>
+<div class="sm-container sm-page">
 
 <?php if ( have_posts() ) : ?>
 
@@ -22,9 +23,11 @@ get_header();
 
 <?php else : ?>
 
-	<p><?php esc_html_e( 'Nothing found.', 'digitalstride' ); ?></p>
+	<p><?php esc_html_e( 'Nothing found.', 'selfmaid' ); ?></p>
 
 <?php endif; ?>
+
+</div>
 
 <?php
 get_footer();

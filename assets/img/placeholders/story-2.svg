@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Our story photo 2">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b2"/><stop offset="1" stop-color="#93b0c4"/></linearGradient></defs>
+<rect width="800" height="640" fill="url(#g)"/>
+<g fill="none" stroke="#231f20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+<rect x="160" y="300" width="480" height="140" rx="30" fill="#a02832"/><rect x="200" y="260" width="400" height="80" rx="24" fill="#a02832"/>
+<path d="M200 440v40M600 440v40"/><rect x="300" y="90" width="200" height="130" fill="#fff2b2"/><path d="M300 220l70-70 50 50 30-30 50 50"/></g>
+<g fill="#fff" opacity=".9" transform="translate(660 120) scale(.7)"><path d="M0-60 C6-14 14-6 60 0 C14 6 6 14 0 60 C-6 14 -14 6 -60 0 C-14 -6 -6 -14 0-60Z"/></g>
+<g fill="#fff" opacity=".7" transform="translate(130 150) scale(.35)"><path d="M0-60 C6-14 14-6 60 0 C14 6 6 14 0 60 C-6 14 -14 6 -60 0 C-14 -6 -6 -14 0-60Z"/></g>
+<rect x="0" y="560" width="800" height="80" fill="#231f20" opacity=".55"/>
+<text x="400" y="610" text-anchor="middle" font-family="Avenir, 'Nunito Sans', Arial, sans-serif" font-size="26" fill="#fff" letter-spacing="2">OUR STORY PHOTO 2 — REPLACE IN CUSTOMIZER</text>
+</svg>
