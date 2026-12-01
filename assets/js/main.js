@@ -10,7 +10,8 @@
 	function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
 	/* ------------------------------------------------------------------
-	 * Intro: foam bubbles fill the screen, then the gate swings open.
+	 * Intro: the screen starts full of foam bubbles; after a beat they part
+	 * down the middle and float off to the left and right.
 	 * ------------------------------------------------------------------ */
 	function intro() {
 		var el = $('.sm-intro');
@@ -19,91 +20,85 @@
 			return;
 		}
 
-		var doors = $$('.sm-intro__door', el);
-		var done = false;
+		var foam = $('.sm-intro__foam', el);
+		var opened = false;
 		var timers = [];
+		var HOLD = 1300; // how long the full screen of bubbles is shown
 
-		function finish() {
-			if (done) { return; }
-			done = true;
-			timers.forEach(clearTimeout);
-			el.classList.add('is-filled', 'is-open');
-			try { sessionStorage.setItem('selfmaidIntro', '1'); } catch (e) {}
-			setTimeout(function () {
-				doc.classList.remove('sm-intro-active');
-				doc.classList.add('sm-no-intro');
-				if (el.parentNode) { el.parentNode.removeChild(el); }
-			}, reduceMotion ? 50 : 1400);
+		function cleanup() {
+			doc.classList.remove('sm-intro-active');
+			doc.classList.add('sm-no-intro');
+			if (el.parentNode) { el.parentNode.removeChild(el); }
 		}
 
-		el.addEventListener('click', finish);
+		function open() {
+			if (opened) { return; }
+			opened = true;
+			timers.forEach(clearTimeout);
+			try { sessionStorage.setItem('selfmaidIntro', '1'); } catch (e) {}
+			el.classList.add('is-open');
+			setTimeout(cleanup, reduceMotion ? 450 : 2500);
+		}
+
+		el.addEventListener('click', open);
 		document.addEventListener('keydown', function onKey(e) {
 			if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
 				document.removeEventListener('keydown', onKey);
-				finish();
+				open();
 			}
 		});
 
 		if (reduceMotion) {
-			el.classList.add('is-foaming', 'is-filled');
-			timers.push(setTimeout(finish, 900));
+			el.style.transition = 'opacity .4s';
+			timers.push(setTimeout(function () { el.style.opacity = '0'; open(); }, 700));
 			return;
 		}
 
-		// Build a jittered grid of bubbles in viewport coordinates so the
-		// foam is continuous across the seam, then split it between the doors.
+		// Cover the screen with bubbles (jittered grid, sizes overlap so no gaps).
 		var W = window.innerWidth;
 		var H = window.innerHeight;
 		var half = W / 2;
 		var cell = Math.max(46, Math.min(84, Math.round(Math.min(W, H) / 10)));
 		var cols = Math.ceil(W / cell) + 1;
 		var rows = Math.ceil(H / cell) + 1;
-		var frags = [document.createDocumentFragment(), document.createDocumentFragment()];
-		var fillTime = 1.35;
+		var frag = document.createDocumentFragment();
+
+		function bubble(x, y, size, z) {
+			var cx = x + size / 2;
+			var dir = cx < half ? -1 : 1;                 // left half floats left, right half floats right
+			var fromSeam = Math.abs(cx - half) / half;    // 0 at the centre, 1 at the edge
+			// Far enough to clear the screen edge, plus a random extra drift.
+			var toEdge = dir < 0 ? x + size : W - x;
+			var dx = dir * (toEdge + size * 0.5 + Math.random() * W * 0.15);
+			var dy = (Math.random() - 0.5) * H * 0.3 - Math.random() * H * 0.12; // slight upward float
+			var b = document.createElement('span');
+			b.className = 'sm-bubble';
+			b.style.cssText =
+				'width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;' +
+				'left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;' + (z ? 'z-index:' + z + ';' : '') +
+				'--dx:' + dx.toFixed(0) + 'px;--dy:' + dy.toFixed(0) + 'px;' +
+				'--rot:' + (dir * (20 + Math.random() * 120)).toFixed(0) + 'deg;' +
+				'--dur:' + (1.2 + Math.random() * 0.6 + fromSeam * 0.2).toFixed(2) + 's;' +
+				'--dl:' + ((1 - fromSeam) * 0.12 + Math.random() * 0.3).toFixed(2) + 's;' +
+				'--w:' + (1.8 + Math.random() * 1.4).toFixed(2) + 's;' +
+				'animation-delay:-' + (Math.random() * 2).toFixed(2) + 's';
+			frag.appendChild(b);
+		}
 
 		for (var r = 0; r < rows; r++) {
 			for (var c = 0; c < cols; c++) {
-				var size = cell * (0.9 + Math.random() * 1.1);
+				var size = cell * (0.95 + Math.random() * 1.05);
 				var x = c * cell + (Math.random() - 0.5) * cell * 0.7 - size / 2 + cell / 2;
 				var y = r * cell + (Math.random() - 0.5) * cell * 0.7 - size / 2 + cell / 2;
-				// Fill from the bottom up, like rising suds.
-				var delay = (1 - (y + size / 2) / H) * fillTime + Math.random() * 0.25;
-				var pops = Math.random() < 0.45;
-				var pop = (Math.random() * 0.35).toFixed(2) + 's';
-				[0, 1].forEach(function (side) {
-					var left = side === 0 ? x : x - half;
-					if (left > half || left + size < 0) { return; }
-					var b = document.createElement('span');
-					b.className = 'sm-bubble' + (pops ? ' pops' : '');
-					b.style.cssText = 'width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;left:' + left.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--d:' + Math.max(0, delay).toFixed(2) + 's;--p:' + pop;
-					frags[side].appendChild(b);
-				});
-				// A few tiny extra bubbles for texture.
-				if (Math.random() < 0.35) {
-					var s2 = cell * (0.25 + Math.random() * 0.3);
-					var x2 = x + Math.random() * size;
-					var y2 = y + Math.random() * size;
-					var d2 = (1 - y2 / H) * fillTime + 0.2;
-					[0, 1].forEach(function (side) {
-						var l2 = side === 0 ? x2 : x2 - half;
-						if (l2 > half || l2 + s2 < 0) { return; }
-						var t = document.createElement('span');
-						t.className = 'sm-bubble pops';
-						t.style.cssText = 'width:' + s2.toFixed(1) + 'px;height:' + s2.toFixed(1) + 'px;left:' + l2.toFixed(1) + 'px;top:' + y2.toFixed(1) + 'px;z-index:2;--d:' + Math.max(0, d2).toFixed(2) + 's;--p:0s';
-						frags[side].appendChild(t);
-					});
+				bubble(x, y, size, 0);
+				if (Math.random() < 0.35) { // small bubbles for texture
+					bubble(x + Math.random() * size, y + Math.random() * size, cell * (0.25 + Math.random() * 0.3), 2);
 				}
 			}
 		}
-		doors[0].appendChild(frags[0]);
-		doors[1].appendChild(frags[1]);
+		foam.appendChild(frag);
 
-		// Sequence: foam rises → logo appears → gate swings open.
-		requestAnimationFrame(function () {
-			requestAnimationFrame(function () { el.classList.add('is-foaming'); });
-		});
-		timers.push(setTimeout(function () { el.classList.add('is-filled'); }, (fillTime + 0.45) * 1000));
-		timers.push(setTimeout(finish, (fillTime + 1.6) * 1000));
+		timers.push(setTimeout(open, HOLD));
 	}
 
 	/* ------------------------------------------------------------------
