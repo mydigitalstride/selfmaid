@@ -3,7 +3,7 @@
  * Residential / Commercial quote forms.
  *
  * Fields are defined in the Customizer as plain text, one per line:
- *   Label | type | required | half | Option A, Option B
+ *   Label | type | required | half|third | Option A, Option B
  * Submissions are emailed and saved as "Quote Requests" in the admin.
  */
 
@@ -41,6 +41,7 @@ function selfmaid_parse_fields( $text ) {
 			'type'     => $type,
 			'required' => false,
 			'half'     => false,
+			'third'    => false,
 			'options'  => array(),
 		);
 		foreach ( array_slice( $parts, 2 ) as $flag ) {
@@ -49,6 +50,8 @@ function selfmaid_parse_fields( $text ) {
 				$field['required'] = true;
 			} elseif ( 'half' === $lower ) {
 				$field['half'] = true;
+			} elseif ( 'third' === $lower ) {
+				$field['third'] = true;
 			} elseif ( 'full' === $lower || '' === $lower ) {
 				continue;
 			} else {
@@ -110,7 +113,7 @@ function selfmaid_render_form( $type ) {
 				$id    = $uid . '-' . $f['name'];
 				$req   = $f['required'] ? ' required' : '';
 				$star  = $f['required'] ? ' *' : '';
-				$class = 'sm-field sm-field--' . $f['type'] . ( $f['half'] ? ' sm-field--half' : '' );
+				$class = 'sm-field sm-field--' . $f['type'] . ( $f['half'] ? ' sm-field--half' : '' ) . ( $f['third'] ? ' sm-field--third' : '' );
 				$auto  = selfmaid_autocomplete( $f['label'], $f['type'] );
 				?>
 				<div class="<?php echo esc_attr( $class ); ?>">

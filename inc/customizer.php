@@ -35,7 +35,7 @@ function selfmaid_sanitize_checkbox( $value ) {
  * @return string
  */
 function selfmaid_sanitize_tab( $value ) {
-	return in_array( $value, array( 'residential', 'commercial' ), true ) ? $value : 'commercial';
+	return in_array( $value, array( 'residential', 'commercial' ), true ) ? $value : 'residential';
 }
 
 /**
@@ -130,7 +130,7 @@ function selfmaid_customize_register( $wp_customize ) {
 		$i += 10;
 	}
 
-	$field_help = __( "One field per line:\nLabel | type | required | half | Option 1, Option 2\n\nTypes: text, email, tel, number, date, textarea, select, radio, checkbox.\n\"required\" and \"half\" (half-width) are optional. Options are only for select, radio and checkbox. Reorder lines to reorder fields; delete a line to remove a field.", 'selfmaid' );
+	$field_help = __( "One field per line:\nLabel | type | required | half | Option 1, Option 2\n\nTypes: text, email, tel, number, date, textarea, select, radio, checkbox.\n\"required\", \"half\" (half width) and \"third\" (one-third width) are optional. Options are only for select, radio and checkbox. Reorder lines to reorder fields; delete a line to remove a field.", 'selfmaid' );
 
 	// key => [ section, type, label, description ].
 	$fields = array(

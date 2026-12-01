@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Default form field definitions.
  *
- * One field per line:  Label | type | required | half | Option A, Option B
+ * One field per line:  Label | type | required | half|third | Option A, Option B
  * Types: text, email, tel, number, date, textarea, select, radio, checkbox.
  */
 function selfmaid_default_fields( $type ) {
@@ -20,29 +20,34 @@ function selfmaid_default_fields( $type ) {
 		return implode(
 			"\n",
 			array(
-				'Business Name | text | required',
-				'First Name | text | required | half',
-				'Last Name | text | required | half',
+				'Name | text | required | half',
 				'Email | email | required | half',
-				'Phone | tel | required | half',
-				'Business Address | text | required',
-				'Type of Space | select | half | Office, Salon / Spa, Retail, Medical / Dental, Other',
-				'Cleaning Frequency | select | half | One-Time, Weekly, Bi-Weekly, Monthly',
-				'Comments | textarea',
+				'Business Name | text | required',
+				'Address | text | required',
+				'Industry | text | half',
+				'Setting | select | half | Office, Warehouse, Factory, Retail, Other',
+				'Frequency Requested | select | half | One-Time, Daily, Weekly, Bi-Weekly, Monthly',
+				'Preferred Time of Day | select | half | Early Morning, Daytime, Evening, Overnight',
+				'Preferred Days of the Week | checkbox | Mon, Tue, Wed, Thu, Fri, Sat, Sun',
+				'Comments or concerns about your facility, or gripes about previous cleaning services | textarea',
 			)
 		);
 	}
 	return implode(
 		"\n",
 		array(
-			'First Name | text | required | half',
-			'Last Name | text | required | half',
-			'Email | email | required',
+			'Name | text | required',
+			'Phone Number | tel | required | half',
+			'Email | email | required | half',
 			'Address | text | required',
-			'Phone | tel | required',
-			'Home Size | select | half | Studio / 1 Bedroom, 2 Bedrooms, 3 Bedrooms, 4+ Bedrooms',
-			'Service Type | select | half | Standard Clean, Deep Clean, Move-In / Move-Out, Recurring Service',
-			'Comments | textarea',
+			'Adults in Home | number | third',
+			'Children in Home | number | third',
+			'Pets in Home | number | third',
+			'Basement | radio | Finished, Unfinished, No Basement',
+			'Flooring Types | checkbox | Hardwood, Laminate / Vinyl, Tile, Carpet, Other',
+			'Shower(s) | checkbox | Curtain, Glass Door',
+			'Appliances | radio | Stainless Steel, Traditional, Mix of Both',
+			'Comments or concerns about the nuances of your home, or gripes about prior cleaning services | textarea',
 		)
 	);
 }
@@ -77,7 +82,7 @@ function selfmaid_defaults() {
 		// Quote form.
 		'quote_heading'          => "Get your free cleaning quote\nfrom the best choice in cleaning!",
 		'quote_text'             => 'Request a fast, no-obligation estimate today and see why York trust SelfMaid Cleaning to keep their spaces sparkling clean and tidy.',
-		'quote_default_tab'      => 'commercial',
+		'quote_default_tab'      => 'residential',
 		'quote_submit'           => 'Submit for your Free Quote',
 		'quote_success'          => "Thank you! We've received your request and will be in touch shortly with your free quote.",
 		'quote_email'            => '',

@@ -14,6 +14,7 @@ Every push to `main` deploys this theme to SiteGround via GitHub Actions
 - **Difference**, **Footer & Contact Info**: labels, hours, address, phone, email and social links.
 
 Form fields, one per line: `Label | type | required | half | Option 1, Option 2`
+(`third` instead of `half` makes a one-third-width field)
 (types: text, email, tel, number, date, textarea, select, radio, checkbox).
 
 **Admin menu**

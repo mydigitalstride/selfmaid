@@ -43,7 +43,7 @@ $default_tab = selfmaid_mod( 'quote_default_tab' );
 
 		<div class="sm-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Type of cleaning', 'selfmaid' ); ?>">
 			<?php
-			foreach ( array( 'commercial', 'residential' ) as $tab ) :
+			foreach ( array( 'residential', 'commercial' ) as $tab ) :
 				$active = ( $tab === $default_tab );
 				?>
 				<button class="sm-tabs__btn" type="button" role="tab" id="sm-tab-<?php echo esc_attr( $tab ); ?>" aria-controls="sm-panel-<?php echo esc_attr( $tab ); ?>" aria-selected="<?php echo $active ? 'true' : 'false'; ?>" data-tab="<?php echo esc_attr( $tab ); ?>"<?php echo $active ? '' : ' tabindex="-1"'; ?>>
@@ -52,7 +52,7 @@ $default_tab = selfmaid_mod( 'quote_default_tab' );
 			<?php endforeach; ?>
 		</div>
 
-		<?php foreach ( array( 'commercial', 'residential' ) as $tab ) : ?>
+		<?php foreach ( array( 'residential', 'commercial' ) as $tab ) : ?>
 			<div class="sm-tabs__panel" role="tabpanel" id="sm-panel-<?php echo esc_attr( $tab ); ?>" aria-labelledby="sm-tab-<?php echo esc_attr( $tab ); ?>"<?php echo ( $tab === $default_tab ) ? '' : ' hidden'; ?>>
 				<?php selfmaid_render_form( $tab ); ?>
 			</div>

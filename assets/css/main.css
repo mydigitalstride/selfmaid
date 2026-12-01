@@ -203,9 +203,10 @@ html.sm-intro-active .sm-hero__logo-img { opacity: 0; }
 .sm-tabs__panel:not([hidden]) { animation: smFadeUp .35s ease; }
 @keyframes smFadeUp { from { opacity: 0; transform: translateY(8px); } }
 
-.sm-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.sm-form__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px 14px; }
 .sm-field { grid-column: 1 / -1; position: relative; }
-.sm-field--half { grid-column: span 1; }
+.sm-field--half { grid-column: span 3; }
+.sm-field--third { grid-column: span 2; }
 .sm-field input,
 .sm-field select,
 .sm-field textarea {
@@ -442,7 +443,8 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	.sm-carousel--reviews { --per-view: 1; padding: 0 40px; }
 	.sm-carousel--reviews .sm-carousel__slide { padding: 0 4px; }
 	.sm-form__grid { grid-template-columns: 1fr; }
-	.sm-field--half { grid-column: 1 / -1; }
+	.sm-field--half,
+	.sm-field--third { grid-column: 1 / -1; }
 	.sm-tabs__btn { flex: 1; min-width: 0; padding-left: .6em; padding-right: .6em; }
 	.sm-team__member { width: calc(50% - 11px); }
 	.sm-footer__inner { grid-template-columns: 1fr; text-align: center; }
