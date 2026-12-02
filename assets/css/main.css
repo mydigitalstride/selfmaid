@@ -171,7 +171,7 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 }
 .sm-services__panel {
 	display: flex; flex-direction: column; align-items: center;
-	padding: clamp(36px, 5vw, 64px) var(--sm-gutter) clamp(28px, 4vw, 48px);
+	padding: var(--sm-section-y) var(--sm-gutter);
 }
 .sm-services__panel--res { background: var(--sm-blue); }
 .sm-services__panel--com { background: var(--sm-yellow); }
@@ -186,7 +186,7 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 @keyframes smBob { 50% { transform: translateY(5px); } }
 
 /* ---------- Quote form ---------- */
-.sm-quote { padding: clamp(48px, 7vw, 88px) 0; background: var(--sm-cream); }
+.sm-quote { padding: var(--sm-section-y) 0; background: var(--sm-cream); }
 .sm-quote__intro { text-align: center; max-width: 560px; margin: -.4em auto 2em; font-size: .95rem; }
 .sm-tabs { display: flex; gap: 14px; margin-bottom: 14px; }
 .sm-tabs__btn {
@@ -239,22 +239,22 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 .sm-notice--err { background: #fbeeee; color: var(--sm-red); }
 
 /* ---------- Awards ---------- */
-.sm-awards { background: var(--sm-yellow); padding: clamp(44px, 6vw, 72px) 0; }
-.sm-awards__list { list-style: none; margin: 1.6em 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(20px, 5vw, 64px); }
+.sm-awards { background: var(--sm-yellow); padding: var(--sm-section-y) 0; }
+.sm-awards__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(20px, 5vw, 64px); }
 .sm-awards__list li { transition: transform .3s; }
 .sm-awards__list li:hover { transform: rotate(-4deg) scale(1.06); }
 .sm-awards__list img { display: block; height: clamp(110px, 14vw, 150px); width: auto; }
 
 /* ---------- Our story ---------- */
-.sm-story { padding: clamp(56px, 8vw, 100px) 0 clamp(32px, 4vw, 48px); }
+.sm-story { padding: var(--sm-section-y) 0; }
 .sm-story__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .sm-story__media .sm-carousel { max-width: 520px; }
 .sm-story__text { text-align: center; font-size: .95rem; }
 .sm-story__text p { margin: 0 0 1em; }
 
 /* ---------- Team ---------- */
-.sm-team { padding: clamp(40px, 6vw, 72px) 0; }
-.sm-team__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.sm-team { padding: var(--sm-section-y) 0; }
+.sm-team__list { --team-gap: clamp(28px, 4vw, 52px); list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--team-gap) + 8px) var(--team-gap); }
 .sm-team__member { width: 160px; text-align: center; }
 .sm-team__photo {
 	aspect-ratio: 1; display: grid; place-items: center; overflow: hidden;
@@ -269,8 +269,8 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 .sm-team__role { margin: 0; font-size: .85rem; }
 
 /* ---------- Difference ---------- */
-.sm-diff { padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 7vw, 88px); text-align: center; }
-.sm-diff__list { list-style: none; margin: 2em 0 2.6em; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.sm-diff { padding: var(--sm-section-y) 0; text-align: center; }
+.sm-diff__list { list-style: none; margin: 0 0 2.6em; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .sm-diff__list li { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .sm-diff__icon { width: clamp(84px, 9vw, 116px); color: var(--sm-ink); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), color .2s; }
 .sm-diff__icon svg { width: 100%; height: auto; display: block; }
@@ -278,7 +278,7 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 .sm-diff__label { font-weight: 800; font-size: .95rem; max-width: 11ch; line-height: 1.25; }
 
 /* ---------- Testimonials ---------- */
-.sm-reviews { background: var(--sm-blue); padding: clamp(48px, 7vw, 80px) 0; }
+.sm-reviews { background: var(--sm-blue); padding: var(--sm-section-y) 0; }
 .sm-carousel--reviews { --per-view: 3; padding: 0 52px; }
 .sm-carousel--reviews .sm-carousel__slide { padding: 0 10px; display: flex; }
 .sm-review {
@@ -302,9 +302,10 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 .sm-carousel--reviews .sm-carousel__dots { margin-top: 22px; }
 
 /* ---------- Footer ---------- */
-.sm-footer { background: var(--sm-ink); color: var(--sm-cream); padding: clamp(40px, 6vw, 64px) 0 20px; font-size: .92rem; }
-.sm-footer__inner { display: grid; grid-template-columns: 180px repeat(3, 1fr); gap: 32px; align-items: start; }
-.sm-footer__logo img { width: 170px; height: auto; display: block; }
+.sm-footer { background: var(--sm-ink); color: var(--sm-cream); padding: var(--sm-section-y) 0 20px; font-size: .92rem; }
+.sm-footer__inner { max-width: 1320px; display: grid; grid-template-columns: 260px repeat(3, 1fr); gap: 32px; align-items: start; }
+.sm-footer__logo { justify-self: start; margin-right: clamp(16px, 4vw, 64px); }
+.sm-footer__logo img { width: 240px; height: auto; display: block; }
 .sm-footer__title { font-family: var(--sm-font-display); font-weight: 400; font-size: 1.6rem; letter-spacing: .05em; margin: 0 0 .4em; color: #fff; }
 .sm-footer__title--social { margin-top: 1em; }
 .sm-footer p { margin: 0 0 .7em; line-height: 1.5; }
@@ -384,7 +385,8 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	.sm-carousel--reviews { --per-view: 2; }
 	.sm-footer__inner { grid-template-columns: 1fr 1fr; }
 	.sm-footer__logo { grid-column: 1 / -1; }
-	.sm-footer__logo img { width: 130px; }
+	.sm-footer__logo { margin-right: 0; }
+	.sm-footer__logo img { width: 200px; }
 }
 
 @media (max-width: 860px) {
@@ -419,9 +421,9 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	.sm-field--half,
 	.sm-field--third { grid-column: 1 / -1; }
 	.sm-tabs__btn { flex: 1; min-width: 0; padding-left: .6em; padding-right: .6em; }
-	.sm-team__member { width: calc(50% - 11px); }
+	.sm-team__member { width: calc(50% - var(--team-gap) / 2); }
 	.sm-footer__inner { grid-template-columns: 1fr; text-align: center; }
-	.sm-footer__logo img { margin: 0 auto; }
+	.sm-footer__logo { justify-self: center; }
 	.sm-menu--footer { align-items: center; }
 	.sm-footer__social { justify-content: center; }
 	.sm-bar__name { display: none; }
