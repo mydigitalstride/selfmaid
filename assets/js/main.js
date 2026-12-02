@@ -58,7 +58,8 @@
 		var W = window.innerWidth;
 		var H = window.innerHeight;
 		var half = W / 2;
-		var cell = Math.max(46, Math.min(84, Math.round(Math.min(W, H) / 10)));
+		// Fewer, larger bubbles keep the element count low so the animation stays smooth.
+		var cell = Math.max(64, Math.min(120, Math.round(Math.min(W, H) / 7)));
 		var cols = Math.ceil(W / cell) + 1;
 		var rows = Math.ceil(H / cell) + 1;
 		var frag = document.createDocumentFragment();
@@ -77,11 +78,8 @@
 				'width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;' +
 				'left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;' + (z ? 'z-index:' + z + ';' : '') +
 				'--dx:' + dx.toFixed(0) + 'px;--dy:' + dy.toFixed(0) + 'px;' +
-				'--rot:' + (dir * (20 + Math.random() * 120)).toFixed(0) + 'deg;' +
 				'--dur:' + (0.75 + Math.random() * 0.35 + fromSeam * 0.1).toFixed(2) + 's;' +
-				'--dl:' + ((1 - fromSeam) * 0.06 + Math.random() * 0.15).toFixed(2) + 's;' +
-				'--w:' + (1.8 + Math.random() * 1.4).toFixed(2) + 's;' +
-				'animation-delay:-' + (Math.random() * 2).toFixed(2) + 's';
+				'--dl:' + ((1 - fromSeam) * 0.06 + Math.random() * 0.15).toFixed(2) + 's';
 			frag.appendChild(b);
 		}
 
@@ -91,7 +89,7 @@
 				var x = c * cell + (Math.random() - 0.5) * cell * 0.7 - size / 2 + cell / 2;
 				var y = r * cell + (Math.random() - 0.5) * cell * 0.7 - size / 2 + cell / 2;
 				bubble(x, y, size, 0);
-				if (Math.random() < 0.35) { // small bubbles for texture
+				if (Math.random() < 0.2) { // small bubbles for texture
 					bubble(x + Math.random() * size, y + Math.random() * size, cell * (0.25 + Math.random() * 0.3), 2);
 				}
 			}

@@ -36,8 +36,8 @@ function selfmaid_logo( $size = 'large', $class = '' ) {
 		esc_attr( $class ),
 		esc_url( selfmaid_logo_url( $size ) ),
 		esc_attr( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'SelfMaid' ),
-		'large' === $size ? 979 : 392,
-		'large' === $size ? 1000 : 400
+		'large' === $size ? 1000 : 400,
+		'large' === $size ? 958 : 383
 	);
 }
 
