@@ -27,5 +27,6 @@ Text Domain: selfmaid
 
 	--sm-max: 1180px;
 	--sm-gutter: clamp(16px, 4vw, 40px);
+	--sm-section-y: clamp(56px, 7vw, 88px); /* one vertical rhythm for every section */
 	--sm-bar-h: 64px;
 }
