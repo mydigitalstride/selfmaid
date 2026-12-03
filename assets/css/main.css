@@ -124,7 +124,8 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 .sm-hero__types a:hover { color: var(--sm-red); border-color: var(--sm-red); }
 .sm-hero__types span { width: 1.5px; height: 1.6em; background: var(--sm-ink); }
 .sm-hero__nav { margin-top: clamp(28px, 4vw, 56px); }
-.sm-hero__nav .sm-menu { justify-content: center; gap: .4em clamp(1.4em, 3.5vw, 3.4em); }
+.sm-hero__nav .sm-menu { justify-content: center; flex-wrap: nowrap; gap: .4em clamp(.9em, 2.2vw, 2.4em); }
+.sm-hero__nav .sm-menu a { white-space: nowrap; }
 
 /* ---------- Carousel (shared) ---------- */
 .sm-carousel { position: relative; --per-view: 1; }
@@ -432,5 +433,6 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	.sm-menu--footer { align-items: center; }
 	.sm-footer__social { justify-content: center; }
 	.sm-bar__name { display: none; }
-	.sm-hero__nav .sm-menu { gap: .3em 1.2em; }
+	.sm-hero__nav .sm-menu { gap: .3em .9em; }
+	.sm-hero__nav .sm-menu a { font-size: 1.15rem; }
 }
