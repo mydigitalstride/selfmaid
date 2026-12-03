@@ -124,10 +124,9 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 .sm-hero__types a:hover { color: var(--sm-red); border-color: var(--sm-red); }
 .sm-hero__types span { width: 1.5px; height: 1.6em; background: var(--sm-ink); }
 .sm-hero__types { margin-bottom: .7em; }
-.sm-hero__contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3em 1em; margin: 0 0 1.6em; font-size: 1rem; }
+.sm-hero__contact { display: flex; flex-direction: column; align-items: center; gap: .3em; margin: 0 0 1.6em; font-size: 1rem; }
 .sm-hero__contact a { color: var(--sm-ink); text-decoration: none; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
 .sm-hero__contact a:hover { color: var(--sm-red); border-color: var(--sm-red); }
-.sm-hero__contact span { width: 1.5px; height: 1.2em; background: var(--sm-ink); opacity: .5; }
 .sm-hero__nav { margin-top: clamp(28px, 4vw, 56px); }
 .sm-hero__nav .sm-menu { justify-content: center; gap: .4em clamp(1.4em, 3.5vw, 3.4em); }
 
