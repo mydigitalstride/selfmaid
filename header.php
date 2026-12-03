@@ -44,18 +44,6 @@
 					<span aria-hidden="true"></span>
 					<a href="#quote" data-quote-tab="commercial"><?php echo esc_html( selfmaid_mod( 'com_title' ) ); ?></a>
 				</p>
-				<?php $phone = selfmaid_mod( 'phone' ); ?>
-				<?php $email = selfmaid_mod( 'email' ); ?>
-				<?php if ( $phone || $email ) : ?>
-					<p class="sm-hero__contact">
-						<?php if ( $phone ) : ?>
-							<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a>
-						<?php endif; ?>
-						<?php if ( $email ) : ?>
-							<a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a>
-						<?php endif; ?>
-					</p>
-				<?php endif; ?>
 				<a class="sm-btn" href="#quote"><?php echo esc_html( selfmaid_mod( 'hero_button' ) ); ?></a>
 				<nav class="sm-hero__nav" aria-label="<?php esc_attr_e( 'Sections', 'selfmaid' ); ?>">
 					<?php selfmaid_menu( 'primary', 'sm-menu sm-menu--hero' ); ?>
