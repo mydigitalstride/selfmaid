@@ -51,9 +51,6 @@
 						<?php if ( $phone ) : ?>
 							<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a>
 						<?php endif; ?>
-						<?php if ( $phone && $email ) : ?>
-							<span aria-hidden="true"></span>
-						<?php endif; ?>
 						<?php if ( $email ) : ?>
 							<a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a>
 						<?php endif; ?>
