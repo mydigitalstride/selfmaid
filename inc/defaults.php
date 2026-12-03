@@ -116,8 +116,6 @@ function selfmaid_defaults() {
 		'testimonials_heading'   => 'Client Testimonials',
 
 		// Footer / contact.
-		'hours'                  => "Monday - Friday\n9:00 am to 6:00 pm\nSaturday - Sunday\n9:00 am to 12 noon",
-		'address'                => "123 Anywhere St.\nAny City, ST 12345",
 		'phone'                  => '(123) 456-7890',
 		'email'                  => 'hello@reallygreatsite.com',
 		'facebook'               => '#',

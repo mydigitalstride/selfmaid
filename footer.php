@@ -15,13 +15,7 @@
 			</div>
 
 			<div class="sm-footer__col">
-				<h2 class="sm-footer__title"><?php esc_html_e( 'Hours', 'selfmaid' ); ?></h2>
-				<p><?php echo selfmaid_lines( selfmaid_mod( 'hours' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
-			</div>
-
-			<div class="sm-footer__col">
 				<h2 class="sm-footer__title"><?php esc_html_e( 'Contact Us', 'selfmaid' ); ?></h2>
-				<p><?php echo selfmaid_lines( selfmaid_mod( 'address' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 				<?php $phone = selfmaid_mod( 'phone' ); ?>
 				<?php if ( $phone ) : ?>
 					<p><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></p>
