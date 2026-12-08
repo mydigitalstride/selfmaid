@@ -37,8 +37,8 @@ function selfmaid_logo( $size = 'large', $class = '', $priority = false ) {
 		esc_attr( $class ),
 		esc_url( selfmaid_logo_url( $size ) ),
 		esc_attr( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'SelfMaid' ),
-		'large' === $size ? 979 : 392,
 		'large' === $size ? 1000 : 400,
+		'large' === $size ? 958 : 383,
 		$priority ? 'loading="eager" fetchpriority="high" decoding="sync"' : 'decoding="async"'
 	);
 }
@@ -132,9 +132,10 @@ function selfmaid_lines( $text ) {
 }
 
 /**
- * Default anchors for the one-page menu. Used when no menu is assigned.
+ * Default items for the one-page menu. Used when no menu is assigned.
+ * Values are section anchors, or full URLs (anything with a ":", e.g. mailto:).
  *
- * @return array label => anchor.
+ * @return array label => anchor or URL.
  */
 function selfmaid_default_menu_items() {
 	return array(
@@ -142,6 +143,7 @@ function selfmaid_default_menu_items() {
 		__( 'Team', 'selfmaid' )     => 'team',
 		__( 'Services', 'selfmaid' ) => 'services',
 		__( 'Reviews', 'selfmaid' )  => 'reviews',
+		__( 'Contact', 'selfmaid' )  => 'mailto:info@selfmaidcleaningservice.com',
 	);
 }
 
@@ -175,8 +177,9 @@ function selfmaid_menu( $location, $class = 'sm-menu' ) {
 		return;
 	}
 	echo '<ul class="' . esc_attr( $class ) . '">';
-	foreach ( selfmaid_default_menu_items() as $label => $anchor ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( selfmaid_section_url( $anchor ) ), esc_html( $label ) );
+	foreach ( selfmaid_default_menu_items() as $label => $target ) {
+		$url = false !== strpos( $target, ':' ) ? $target : selfmaid_section_url( $target );
+		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
 	}
 	echo '</ul>';
 }

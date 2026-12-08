@@ -126,7 +126,8 @@ html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 .sm-hero__types a:hover { color: var(--sm-red); border-color: var(--sm-red); }
 .sm-hero__types span { width: 1.5px; height: 1.6em; background: var(--sm-ink); }
 .sm-hero__nav { margin-top: clamp(28px, 4vw, 56px); }
-.sm-hero__nav .sm-menu { justify-content: center; gap: .4em clamp(1.4em, 3.5vw, 3.4em); }
+.sm-hero__nav .sm-menu { justify-content: center; flex-wrap: nowrap; gap: .4em clamp(.9em, 2.2vw, 2.4em); }
+.sm-hero__nav .sm-menu a { white-space: nowrap; }
 
 /* ---------- Carousel (shared) ---------- */
 .sm-carousel { position: relative; --per-view: 1; }
@@ -173,7 +174,7 @@ html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 }
 .sm-services__panel {
 	display: flex; flex-direction: column; align-items: center;
-	padding: clamp(36px, 5vw, 64px) var(--sm-gutter) clamp(28px, 4vw, 48px);
+	padding: var(--sm-section-y) var(--sm-gutter);
 }
 .sm-services__panel--res { background: var(--sm-blue); }
 .sm-services__panel--com { background: var(--sm-yellow); }
@@ -188,7 +189,7 @@ html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 @keyframes smBob { 50% { transform: translateY(5px); } }
 
 /* ---------- Quote form ---------- */
-.sm-quote { padding: clamp(48px, 7vw, 88px) 0; background: var(--sm-cream); }
+.sm-quote { padding: var(--sm-section-y) 0; background: var(--sm-cream); }
 .sm-quote__intro { text-align: center; max-width: 560px; margin: -.4em auto 2em; font-size: .95rem; }
 .sm-tabs { display: flex; gap: 14px; margin-bottom: 14px; }
 .sm-tabs__btn {
@@ -241,22 +242,22 @@ html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 .sm-notice--err { background: #fbeeee; color: var(--sm-red); }
 
 /* ---------- Awards ---------- */
-.sm-awards { background: var(--sm-yellow); padding: clamp(44px, 6vw, 72px) 0; }
-.sm-awards__list { list-style: none; margin: 1.6em 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(20px, 5vw, 64px); }
+.sm-awards { background: var(--sm-yellow); padding: var(--sm-section-y) 0; }
+.sm-awards__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(20px, 5vw, 64px); }
 .sm-awards__list li { transition: transform .3s; }
 .sm-awards__list li:hover { transform: rotate(-4deg) scale(1.06); }
 .sm-awards__list img { display: block; height: clamp(110px, 14vw, 150px); width: auto; }
 
 /* ---------- Our story ---------- */
-.sm-story { padding: clamp(56px, 8vw, 100px) 0 clamp(32px, 4vw, 48px); }
+.sm-story { padding: var(--sm-section-y) 0; }
 .sm-story__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .sm-story__media .sm-carousel { max-width: 520px; }
 .sm-story__text { text-align: center; font-size: .95rem; }
 .sm-story__text p { margin: 0 0 1em; }
 
 /* ---------- Team ---------- */
-.sm-team { padding: clamp(40px, 6vw, 72px) 0; }
-.sm-team__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.sm-team { padding: var(--sm-section-y) 0; }
+.sm-team__list { --team-gap: clamp(28px, 4vw, 52px); list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--team-gap) + 8px) var(--team-gap); }
 .sm-team__member { width: 160px; text-align: center; }
 .sm-team__photo {
 	aspect-ratio: 1; display: grid; place-items: center; overflow: hidden;
@@ -271,8 +272,8 @@ html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 .sm-team__role { margin: 0; font-size: .85rem; }
 
 /* ---------- Difference ---------- */
-.sm-diff { padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 7vw, 88px); text-align: center; }
-.sm-diff__list { list-style: none; margin: 2em 0 2.6em; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.sm-diff { padding: var(--sm-section-y) 0; text-align: center; }
+.sm-diff__list { list-style: none; margin: 0 0 2.6em; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .sm-diff__list li { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .sm-diff__icon { width: clamp(84px, 9vw, 116px); color: var(--sm-ink); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), color .2s; }
 .sm-diff__icon svg { width: 100%; height: auto; display: block; }
@@ -280,7 +281,7 @@ html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 .sm-diff__label { font-weight: 800; font-size: .95rem; max-width: 11ch; line-height: 1.25; }
 
 /* ---------- Testimonials ---------- */
-.sm-reviews { background: var(--sm-blue); padding: clamp(48px, 7vw, 80px) 0; }
+.sm-reviews { background: var(--sm-blue); padding: var(--sm-section-y) 0; }
 .sm-carousel--reviews { --per-view: 3; padding: 0 52px; }
 .sm-carousel--reviews .sm-carousel__slide { padding: 0 10px; display: flex; }
 .sm-review {
@@ -304,11 +305,14 @@ html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 .sm-carousel--reviews .sm-carousel__dots { margin-top: 22px; }
 
 /* ---------- Footer ---------- */
-.sm-footer { background: var(--sm-ink); color: var(--sm-cream); padding: clamp(40px, 6vw, 64px) 0 20px; font-size: .92rem; }
-.sm-footer__inner { display: grid; grid-template-columns: 180px repeat(3, 1fr); gap: 32px; align-items: start; }
-.sm-footer__logo img { width: 170px; height: auto; display: block; }
+.sm-footer { background: var(--sm-ink); color: var(--sm-cream); padding: var(--sm-section-y) 0 20px; font-size: .92rem; }
+.sm-footer__inner { max-width: 1320px; display: flex; align-items: flex-start; gap: clamp(32px, 5vw, 72px); }
+.sm-footer__logo { flex: none; }
+.sm-footer__logo img { width: clamp(220px, 21vw, 300px); height: auto; display: block; }
+/* Info columns sit to the right, with equal space between each one. */
+.sm-footer__cols { margin-left: auto; display: flex; align-items: flex-start; gap: clamp(36px, 5vw, 80px); }
+.sm-footer__col { flex: none; }
 .sm-footer__title { font-family: var(--sm-font-display); font-weight: 400; font-size: 1.6rem; letter-spacing: .05em; margin: 0 0 .4em; color: #fff; }
-.sm-footer__title--social { margin-top: 1em; }
 .sm-footer p { margin: 0 0 .7em; line-height: 1.5; }
 .sm-footer a { color: var(--sm-cream); text-decoration: none; }
 .sm-footer a:hover { color: var(--sm-yellow); }
@@ -358,21 +362,17 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	background:
 		radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 1) 0 7%, rgba(255, 255, 255, .5) 13%, transparent 30%),
 		radial-gradient(circle at 68% 76%, rgba(255, 242, 178, .55) 0 10%, transparent 26%),
-		radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .3) 0 52%, rgba(147, 176, 196, .35) 74%, rgba(255, 255, 255, .95) 96%);
-	box-shadow:
-		inset 0 0 0 1.5px rgba(255, 255, 255, .9),
-		inset -8px -10px 18px rgba(147, 176, 196, .35),
-		inset 6px 8px 14px rgba(255, 220, 235, .35),
-		0 3px 8px rgba(35, 31, 32, .08);
-	/* gentle jiggle while waiting (uses `scale`, so it never fights the float-off `translate`) */
-	animation: smWobble var(--w, 2.4s) ease-in-out infinite;
+		radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .3) 0 52%, rgba(147, 176, 196, .4) 76%, rgba(255, 255, 255, .95) 96%);
+	/* Bubbles keep a fixed size: only position and opacity animate, both on the
+	   GPU compositor, so the float-off stays smooth. No blurred shadows. */
+	box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9);
+	will-change: transform, opacity;
+	transform: translate3d(0, 0, 0);
 	transition:
-		translate var(--dur, 1.8s) cubic-bezier(.45, 0, .3, 1) var(--dl, 0s),
-		rotate var(--dur, 1.8s) ease-out var(--dl, 0s),
-		opacity .35s ease calc(var(--dl, 0s) + var(--dur, 1.8s) - .35s);
+		transform var(--dur, 1s) cubic-bezier(.45, 0, .3, 1) var(--dl, 0s),
+		opacity .3s ease calc(var(--dl, 0s) + var(--dur, 1s) - .3s);
 }
-@keyframes smWobble { 0%, 100% { scale: 1; } 50% { scale: 1.05 .96; } }
-.sm-intro.is-open .sm-bubble { translate: var(--dx) var(--dy); rotate: var(--rot, 0deg); opacity: 0; }
+.sm-intro.is-open .sm-bubble { transform: translate3d(var(--dx), var(--dy), 0); opacity: 0; }
 
 .sm-intro__skip {
 	position: absolute; right: 18px; bottom: 18px; z-index: 5;
@@ -388,9 +388,13 @@ html.js.sm-intro-active .sm-intro { display: block; }
    ========================================================================== */
 @media (max-width: 1000px) {
 	.sm-carousel--reviews { --per-view: 2; }
-	.sm-footer__inner { grid-template-columns: 1fr 1fr; }
-	.sm-footer__logo { grid-column: 1 / -1; }
-	.sm-footer__logo img { width: 130px; }
+}
+
+/* Footer: logo on top, columns in a 2x2 grid once they no longer fit in one row. */
+@media (max-width: 1120px) {
+	.sm-footer__inner { flex-direction: column; }
+	.sm-footer__logo img { width: 240px; }
+	.sm-footer__cols { margin-left: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 
 @media (max-width: 860px) {
@@ -425,11 +429,12 @@ html.js.sm-intro-active .sm-intro { display: block; }
 	.sm-field--half,
 	.sm-field--third { grid-column: 1 / -1; }
 	.sm-tabs__btn { flex: 1; min-width: 0; padding-left: .6em; padding-right: .6em; }
-	.sm-team__member { width: calc(50% - 11px); }
-	.sm-footer__inner { grid-template-columns: 1fr; text-align: center; }
-	.sm-footer__logo img { margin: 0 auto; }
+	.sm-team__member { width: calc(50% - var(--team-gap) / 2); }
+	.sm-footer__inner { align-items: center; text-align: center; }
+	.sm-footer__cols { grid-template-columns: 1fr; }
 	.sm-menu--footer { align-items: center; }
 	.sm-footer__social { justify-content: center; }
 	.sm-bar__name { display: none; }
-	.sm-hero__nav .sm-menu { gap: .3em 1.2em; }
+	.sm-hero__nav .sm-menu { gap: .3em .9em; }
+	.sm-hero__nav .sm-menu a { font-size: 1.15rem; }
 }

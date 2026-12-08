@@ -176,10 +176,8 @@ function selfmaid_customize_register( $wp_customize ) {
 
 		'testimonials_heading' => array( 'selfmaid_testimonials', 'text', __( 'Heading', 'selfmaid' ), __( 'Add, edit and reorder reviews under "Testimonials" in the admin menu.', 'selfmaid' ) ),
 
-		'hours'                => array( 'selfmaid_footer', 'textarea', __( 'Hours', 'selfmaid' ) ),
-		'address'              => array( 'selfmaid_footer', 'textarea', __( 'Address', 'selfmaid' ) ),
-		'phone'                => array( 'selfmaid_footer', 'text', __( 'Phone', 'selfmaid' ) ),
-		'email'                => array( 'selfmaid_footer', 'email', __( 'Email', 'selfmaid' ) ),
+		'phone'                => array( 'selfmaid_footer', 'text', __( 'Phone (header & footer)', 'selfmaid' ) ),
+		'email'                => array( 'selfmaid_footer', 'email', __( 'Email (header & footer)', 'selfmaid' ) ),
 		'facebook'             => array( 'selfmaid_footer', 'url', __( 'Facebook URL', 'selfmaid' ) ),
 		'instagram'            => array( 'selfmaid_footer', 'url', __( 'Instagram URL', 'selfmaid' ) ),
 	);
