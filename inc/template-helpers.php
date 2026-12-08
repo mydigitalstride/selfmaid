@@ -166,8 +166,10 @@ function selfmaid_menu( $location, $class = 'sm-menu' ) {
 	}
 	echo '<ul class="' . esc_attr( $class ) . '">';
 	foreach ( selfmaid_default_menu_items() as $label => $target ) {
-		$url = false !== strpos( $target, ':' ) ? $target : selfmaid_section_url( $target );
-		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
+		$is_url = false !== strpos( $target, ':' );
+		$url    = $is_url ? $target : selfmaid_section_url( $target );
+		$attrs  = $is_url ? ' target="_blank" rel="noopener noreferrer"' : '';
+		printf( '<li><a href="%s"%s>%s</a></li>', esc_url( $url ), $attrs, esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- $attrs is a fixed string.
 	}
 	echo '</ul>';
 }
@@ -181,6 +183,11 @@ function selfmaid_menu( $location, $class = 'sm-menu' ) {
 function selfmaid_menu_anchor_links( $atts ) {
 	if ( ! empty( $atts['href'] ) && 0 === strpos( $atts['href'], '#' ) && ! is_front_page() ) {
 		$atts['href'] = home_url( '/' . $atts['href'] );
+	}
+	// Open mailto: links (the Contact item) in a new tab.
+	if ( ! empty( $atts['href'] ) && 0 === stripos( $atts['href'], 'mailto:' ) ) {
+		$atts['target'] = '_blank';
+		$atts['rel']    = 'noopener noreferrer';
 	}
 	return $atts;
 }
