@@ -154,7 +154,7 @@ function selfmaid_customize_register( $wp_customize ) {
 		'quote_fields_com'     => array( 'selfmaid_quote', 'fields', __( 'Commercial form fields', 'selfmaid' ), $field_help ),
 		'quote_submit'         => array( 'selfmaid_quote', 'text', __( 'Submit button text', 'selfmaid' ) ),
 		'quote_success'        => array( 'selfmaid_quote', 'textarea', __( 'Thank-you message', 'selfmaid' ) ),
-		'quote_email'          => array( 'selfmaid_quote', 'email', __( 'Send requests to (email)', 'selfmaid' ), __( 'Leave blank to use the site admin email. Every request is also saved under "Quote Requests" in the admin menu.', 'selfmaid' ) ),
+		'quote_email'          => array( 'selfmaid_quote', 'email', __( 'Send requests to (email)', 'selfmaid' ), __( 'Leave blank to use info@selfmaidcleaningservice.com. Every request is also blind-copied to results@mydigitalstride.com and saved under "Quote Requests" in the admin menu.', 'selfmaid' ) ),
 		'quote_shortcode_res'  => array( 'selfmaid_quote', 'text', __( 'Optional: residential form plugin shortcode', 'selfmaid' ), __( 'Paste a shortcode from WPForms, Gravity Forms, Contact Form 7, etc. to use that form instead of the built-in one.', 'selfmaid' ) ),
 		'quote_shortcode_com'  => array( 'selfmaid_quote', 'text', __( 'Optional: commercial form plugin shortcode', 'selfmaid' ) ),
 

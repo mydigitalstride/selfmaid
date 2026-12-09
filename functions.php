@@ -60,7 +60,7 @@ function selfmaid_assets() {
 	wp_enqueue_style( 'selfmaid-fonts', 'https://fonts.googleapis.com/css2?family=Bangers&family=Nunito+Sans:wght@400;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	wp_enqueue_style( 'selfmaid-style', get_stylesheet_uri(), array(), SELFMAID_VERSION );
 	wp_enqueue_style( 'selfmaid-main', SELFMAID_URI . '/assets/css/main.css', array( 'selfmaid-style' ), SELFMAID_VERSION );
-	wp_enqueue_script( 'selfmaid-main', SELFMAID_URI . '/assets/js/main.js', array(), SELFMAID_VERSION, true );
+	wp_enqueue_script( 'selfmaid-main', SELFMAID_URI . '/assets/js/main.js', array(), SELFMAID_VERSION . '.' . filemtime( SELFMAID_DIR . '/assets/js/main.js' ), true );
 	wp_localize_script(
 		'selfmaid-main',
 		'SelfMaid',
