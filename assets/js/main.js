@@ -298,7 +298,7 @@
 				form.classList.add('is-sending');
 				status.textContent = (cfg.i18n && cfg.i18n.sending) || 'Sending…';
 
-				fetch(form.action, { method: 'POST', body: data, credentials: 'same-origin' })
+				fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin' })
 					.then(function (r) { return r.json(); })
 					.then(function (res) {
 						form.classList.remove('is-sending');
