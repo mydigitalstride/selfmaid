@@ -86,7 +86,7 @@ function selfmaid_defaults() {
 		'quote_default_tab'      => 'residential',
 		'quote_submit'           => 'Submit for your Free Quote',
 		'quote_success'          => "Thank you! We've received your request and will be in touch shortly with your free quote.",
-		'quote_email'            => '',
+		'quote_email'            => 'info@selfmaidcleaningservice.com',
 		'quote_fields_res'       => selfmaid_default_fields( 'residential' ),
 		'quote_fields_com'       => selfmaid_default_fields( 'commercial' ),
 		'quote_shortcode_res'    => '',
