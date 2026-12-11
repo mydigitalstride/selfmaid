@@ -73,8 +73,8 @@ function selfmaid_customize_register( $wp_customize ) {
 		 */
 		public function enqueue() {
 			wp_enqueue_media();
-			wp_enqueue_script( 'selfmaid-customizer-gallery', SELFMAID_URI . '/assets/js/customizer-gallery.js', array( 'jquery', 'jquery-ui-sortable', 'customize-controls' ), SELFMAID_VERSION, true );
-			wp_enqueue_style( 'selfmaid-customizer-gallery', SELFMAID_URI . '/assets/css/customizer.css', array(), SELFMAID_VERSION );
+			wp_enqueue_script( 'selfmaid-customizer-gallery', SELFMAID_URI . '/assets/js/customizer-gallery.js', array( 'jquery', 'jquery-ui-sortable', 'customize-controls' ), selfmaid_asset_ver( 'assets/js/customizer-gallery.js' ), true );
+			wp_enqueue_style( 'selfmaid-customizer-gallery', SELFMAID_URI . '/assets/css/customizer.css', array(), selfmaid_asset_ver( 'assets/css/customizer.css' ) );
 		}
 
 		/**
