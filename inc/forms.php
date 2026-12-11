@@ -11,10 +11,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Where every quote request is emailed (unless overridden in the Customizer). */
+/** Where every quote request is emailed (unless other addresses are set in the Customizer). */
 define( 'SELFMAID_QUOTE_TO', 'info@selfmaidcleaningservice.com' );
 /** Blind copy of every quote request. */
 define( 'SELFMAID_QUOTE_BCC', 'results@mydigitalstride.com' );
+
+/**
+ * Split a list of email addresses (commas, semicolons, spaces or new lines)
+ * into an array of unique, valid addresses.
+ *
+ * @param string $value Raw list.
+ * @return string[]
+ */
+function selfmaid_parse_emails( $value ) {
+	$emails = array();
+	foreach ( preg_split( '/[\s,;]+/', (string) $value ) as $part ) {
+		$part = sanitize_email( $part );
+		if ( $part && is_email( $part ) ) {
+			$emails[ strtolower( $part ) ] = $part;
+		}
+	}
+	return array_values( $emails );
+}
 
 /**
  * Parse a field definition block into field arrays.
@@ -275,15 +293,17 @@ function selfmaid_handle_quote() {
 		)
 	);
 
-	$to      = selfmaid_mod( 'quote_email' );
-	$to      = is_email( $to ) ? $to : SELFMAID_QUOTE_TO;
+	$to = selfmaid_parse_emails( selfmaid_mod( 'quote_email' ) );
+	if ( ! $to ) {
+		$to = array( SELFMAID_QUOTE_TO );
+	}
 	$headers = array( 'Bcc: ' . SELFMAID_QUOTE_BCC );
 	if ( $email ) {
 		$headers[] = 'Reply-To: ' . ( $who ? str_replace( array( "\r", "\n", '<', '>', ',' ), '', $who ) . ' ' : '' ) . '<' . $email . '>';
 	}
 	$sent = wp_mail( $to, '[' . get_bloginfo( 'name' ) . '] ' . $title, $body . "\n—\nSent from " . home_url( '/' ), $headers );
 	if ( ! $sent ) {
-		error_log( 'SelfMaid quote email failed to send to ' . $to ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		error_log( 'SelfMaid quote email failed to send to ' . implode( ', ', $to ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 	}
 
 	$respond( true, selfmaid_mod( 'quote_success' ) );

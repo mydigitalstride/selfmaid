@@ -29,6 +29,16 @@ function selfmaid_sanitize_checkbox( $value ) {
 }
 
 /**
+ * Sanitize a list of email addresses into "a@x.com, b@y.com".
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function selfmaid_sanitize_emails( $value ) {
+	return implode( ', ', selfmaid_parse_emails( $value ) );
+}
+
+/**
  * Sanitize the default quote tab.
  *
  * @param string $value Raw value.
@@ -154,7 +164,7 @@ function selfmaid_customize_register( $wp_customize ) {
 		'quote_fields_com'     => array( 'selfmaid_quote', 'fields', __( 'Commercial form fields', 'selfmaid' ), $field_help ),
 		'quote_submit'         => array( 'selfmaid_quote', 'text', __( 'Submit button text', 'selfmaid' ) ),
 		'quote_success'        => array( 'selfmaid_quote', 'textarea', __( 'Thank-you message', 'selfmaid' ) ),
-		'quote_email'          => array( 'selfmaid_quote', 'email', __( 'Send requests to (email)', 'selfmaid' ), __( 'Leave blank to use info@selfmaidcleaningservice.com. Every request is also blind-copied to results@mydigitalstride.com and saved under "Quote Requests" in the admin menu.', 'selfmaid' ) ),
+		'quote_email'          => array( 'selfmaid_quote', 'emails', __( 'Send requests to (emails)', 'selfmaid' ), __( 'One or more email addresses, separated by commas, e.g. info@selfmaidcleaningservice.com, office@example.com. Leave blank to use info@selfmaidcleaningservice.com. Every request is also blind-copied to results@mydigitalstride.com and saved under "Quote Requests" in the admin menu.', 'selfmaid' ) ),
 		'quote_shortcode_res'  => array( 'selfmaid_quote', 'text', __( 'Optional: residential form plugin shortcode', 'selfmaid' ), __( 'Paste a shortcode from WPForms, Gravity Forms, Contact Form 7, etc. to use that form instead of the built-in one.', 'selfmaid' ) ),
 		'quote_shortcode_com'  => array( 'selfmaid_quote', 'text', __( 'Optional: commercial form plugin shortcode', 'selfmaid' ) ),
 
@@ -202,6 +212,9 @@ function selfmaid_customize_register( $wp_customize ) {
 			case 'email':
 				$sanitize = 'sanitize_email';
 				break;
+			case 'emails':
+				$sanitize = 'selfmaid_sanitize_emails';
+				break;
 			case 'url':
 				$sanitize = 'esc_url_raw';
 				break;
@@ -244,6 +257,9 @@ function selfmaid_customize_register( $wp_customize ) {
 				'rows'  => 10,
 				'style' => 'font-family:monospace;font-size:12px;white-space:pre;',
 			);
+		} elseif ( 'emails' === $type ) {
+			$args['type']        = 'textarea';
+			$args['input_attrs'] = array( 'rows' => 3 );
 		} else {
 			$args['type'] = $type;
 		}
