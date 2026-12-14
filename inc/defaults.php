@@ -48,6 +48,7 @@ function selfmaid_default_fields( $type ) {
 			'Flooring Types | checkbox | Hardwood, Laminate / Vinyl, Tile, Carpet, Other',
 			'Shower(s) | checkbox | Curtain, Glass Door',
 			'Appliances | radio | Stainless Steel, Traditional, Mix of Both',
+			'Frequency Requested | select | One-Time, Daily, Weekly, Bi-Weekly, Monthly',
 			'Comments or concerns about the nuances of your home, or gripes about prior cleaning services | textarea',
 		)
 	);
