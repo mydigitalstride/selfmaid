@@ -35,7 +35,7 @@
 	<header class="sm-hero" id="top">
 		<div class="sm-container sm-hero__inner">
 			<div class="sm-hero__logo">
-				<?php selfmaid_logo( 'large', 'sm-hero__logo-img' ); ?>
+				<?php selfmaid_logo( 'large', 'sm-hero__logo-img', true ); ?>
 			</div>
 			<div class="sm-hero__content">
 				<h1 class="sm-hero__title"><?php echo esc_html( selfmaid_mod( 'hero_headline' ) ); ?></h1>

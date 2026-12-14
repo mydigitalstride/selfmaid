@@ -112,6 +112,8 @@ button:focus-visible { outline: 3px solid var(--sm-red); outline-offset: 3px; }
 	padding-top: clamp(16px, 2vw, 28px);
 }
 .sm-hero__logo { align-self: end; line-height: 0; }
+/* The header logo is never part of the intro: it sits above the bubbles, fully visible and still. */
+html.sm-intro-active .sm-hero__logo { position: relative; z-index: 10001; }
 .sm-hero__logo-img { width: 100%; max-width: 520px; height: auto; margin-bottom: -2px; display: block; }
 .sm-hero__content { text-align: center; align-self: center; padding-bottom: clamp(24px, 4vw, 48px); }
 .sm-hero__title {
